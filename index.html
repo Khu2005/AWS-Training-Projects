@@ -4,35 +4,97 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document Verification System</title>
+    <title>MovieBook - Book Movie Tickets</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <div class="container">
-        <h1>Document Verification System</h1>
-        <p>Upload your document to verify your information.</p>
+    <header>
+        <h1>MovieBook</h1>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#movies">Movies</a>
+            <a href="#booking">Book Tickets</a>
+        </nav>
+    </header>
 
-        <form id="verificationForm">
+    <main>
+        <section id="home" class="hero">
+            <h2>Your Movie Night Starts Here!</h2>
+            <p>Discover movies and book your favorite seats.</p>
+            <a href="#movies" class="hero-button">Explore Movies</a>
+        </section>
 
-            <label for="userId">User ID</label>
-            <input type="text" id="userId" placeholder="Enter your User ID" required>
+        <section id="movies">
+            <h2>Now Showing</h2>
 
-            <label for="userName">Full Name</label>
-            <input type="text" id="userName" placeholder="Enter your full name" required>
+            <div class="movie-container">
 
-            <label for="document">Upload Document</label>
-            <input type="file" id="document" accept="image/*,.pdf" required>
+                <div class="movie-card">
+                    <div class="movie-poster poster-one">ACTION</div>
+                    <h3>Action Hero</h3>
+                    <p>Action | 2h 15m</p>
+                    <button onclick="selectMovie('Action Hero')">
+                        Book Now
+                    </button>
+                </div>
 
-            <button type="submit">Verify Document</button>
+                <div class="movie-card">
+                    <div class="movie-poster poster-two">ROMANCE</div>
+                    <h3>Love Forever</h3>
+                    <p>Romance | 2h 05m</p>
+                    <button onclick="selectMovie('Love Forever')">
+                        Book Now
+                    </button>
+                </div>
 
-        </form>
+                <div class="movie-card">
+                    <div class="movie-poster poster-three">THRILLER</div>
+                    <h3>Mystery Night</h3>
+                    <p>Thriller | 1h 55m</p>
+                    <button onclick="selectMovie('Mystery Night')">
+                        Book Now
+                    </button>
+                </div>
 
-        <div id="result">
-            <h3>Verification Result</h3>
-            <p id="resultMessage">Your result will appear here.</p>
-        </div>
-    </div>
+            </div>
+        </section>
+
+        <section id="booking">
+            <h2>Book Your Tickets</h2>
+
+            <form id="booking-form">
+                <label for="movie">Select Movie</label>
+                <select id="movie" required>
+                    <option value="">Choose a movie</option>
+                    <option value="Action Hero">Action Hero</option>
+                    <option value="Love Forever">Love Forever</option>
+                    <option value="Mystery Night">Mystery Night</option>
+                </select>
+
+                <label for="showtime">Select Show Time</label>
+                <select id="showtime" required>
+                    <option value="">Choose a time</option>
+                    <option value="10:00 AM">10:00 AM</option>
+                    <option value="2:00 PM">2:00 PM</option>
+                    <option value="6:00 PM">6:00 PM</option>
+                    <option value="9:00 PM">9:00 PM</option>
+                </select>
+
+                <label for="tickets">Number of Tickets</label>
+                <input type="number" id="tickets"
+                       min="1" max="10" value="1" required>
+
+                <button type="submit">Confirm Booking</button>
+            </form>
+
+            <div id="booking-result"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 MovieBook. All rights reserved.</p>
+    </footer>
 
     <script src="script.js"></script>
 </body>
