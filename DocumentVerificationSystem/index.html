@@ -1,0 +1,39 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Verification System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Document Verification System</h1>
+        <p>Upload your document to verify your information.</p>
+
+        <form id="verificationForm">
+
+            <label for="userId">User ID</label>
+            <input type="text" id="userId" placeholder="Enter your User ID" required>
+
+            <label for="userName">Full Name</label>
+            <input type="text" id="userName" placeholder="Enter your full name" required>
+
+            <label for="document">Upload Document</label>
+            <input type="file" id="document" accept="image/*,.pdf" required>
+
+            <button type="submit">Verify Document</button>
+
+        </form>
+
+        <div id="result">
+            <h3>Verification Result</h3>
+            <p id="resultMessage">Your result will appear here.</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
