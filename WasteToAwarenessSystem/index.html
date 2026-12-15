@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Waste to Awareness | Cleaner Communities</title>
+  <style>
+    :root { --green:#16794b; --deep:#103d2b; --mint:#e9f7ee; --bg:#f5f8f5; --ink:#17231c; --muted:#66736a; --line:#dce7de; --orange:#c86b1b; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Inter,Segoe UI,Arial,sans-serif; color:var(--ink); background:var(--bg); }
+    header { background:linear-gradient(115deg,#103d2b,#16794b); color:white; padding:28px max(22px,calc((100% - 1120px)/2)); }
+    .brand { display:flex; align-items:center; gap:12px; font-weight:800; font-size:19px; letter-spacing:.2px; }
+    .leaf { width:42px;height:42px;border-radius:14px;background:#ffffff20;display:grid;place-items:center;font-size:23px; }
+    .hero { max-width:1120px;margin:34px auto 8px; padding:0 22px 28px; }
+    .hero h1 { font-size:clamp(30px,5vw,48px);line-height:1.08;margin:0 0 14px;max-width:700px; }
+    .hero p { color:#e0f1e5;max-width:650px;line-height:1.6;margin:0; }
+    main { max-width:1120px;margin:26px auto;padding:0 22px 48px; }
+    .stats { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-bottom:22px; }
+    .stat,.panel { background:white;border:1px solid var(--line);border-radius:18px;box-shadow:0 5px 20px #153b2510; }
+    .stat { padding:19px 21px; }
+    .stat span { color:var(--muted);font-size:13px;font-weight:600; }
+    .stat strong { display:block;font-size:29px;margin-top:8px; }
+    .layout { display:grid;grid-template-columns:minmax(0, .95fr) minmax(0,1.25fr);gap:18px;align-items:start; }
+    .panel { padding:23px; }
+    h2 { margin:0 0 6px;font-size:20px; }
+    .sub { margin:0 0 20px;color:var(--muted);font-size:13px;line-height:1.5; }
+    label { display:block;font-weight:700;font-size:13px;margin:15px 0 7px; }
+    input,select,textarea { width:100%;padding:12px 13px;border:1px solid #ccd9cf;border-radius:10px;font:inherit;font-size:14px;background:white;outline:none; }
+    input:focus,select:focus,textarea:focus { border-color:var(--green);box-shadow:0 0 0 3px #16794b18; }
+    textarea { resize:vertical;min-height:85px; }
+    button { border:0;border-radius:10px;background:var(--green);color:white;padding:13px 16px;font-weight:750;font-size:14px;cursor:pointer; }
+    button:hover { background:var(--deep); }
+    button:disabled { opacity:.6;cursor:wait; }
+    .submit { width:100%;margin-top:18px; }
+    .notice { display:none;margin-top:15px;padding:13px;border-radius:10px;font-size:13px;line-height:1.5;overflow-wrap:anywhere; }
+    .notice.ok { display:block;background:var(--mint);border:1px solid #bfe4cb;color:#135c37; }
+    .notice.err { display:block;background:#fff0ed;border:1px solid #f3c5bd;color:#8b2618; }
+    .toolbar { display:flex;gap:10px;align-items:center;justify-content:space-between;margin:14px 0 12px; }
+    .toolbar select { max-width:170px;padding:9px; }
+    .refresh { padding:10px 12px;white-space:nowrap;background:#edf5ef;color:var(--deep);border:1px solid var(--line); }
+    .reports { display:grid;gap:11px; }
+    .report { border:1px solid var(--line);border-radius:13px;padding:14px; }
+    .report-top { display:flex;gap:10px;align-items:flex-start;justify-content:space-between; }
+    .report h3 { font-size:15px;margin:0 0 5px; }
+    .meta { color:var(--muted);font-size:12px;line-height:1.5;overflow-wrap:anywhere; }
+    .pill { flex-shrink:0;border-radius:999px;background:#fff0db;color:#8c4b0d;padding:5px 9px;font-size:11px;font-weight:800; }
+    .pill.resolved { background:#e5f7eb;color:#17663c; }
+    .pill.progress { background:#e8f0ff;color:#2454a3; }
+    .description { margin:10px 0 0;font-size:13px;line-height:1.5; }
+    .empty { text-align:center;color:var(--muted);padding:30px 10px;border:1px dashed var(--line);border-radius:12px;font-size:13px; }
+    footer { text-align:center;color:var(--muted);font-size:12px;padding:0 20px 25px; }
+    @media(max-width:780px) { .layout{grid-template-columns:1fr}.stats{gap:9px}.stat{padding:14px}.stat strong{font-size:24px}.panel{padding:18px}.hero{margin-top:25px} }
+    @media(max-width:430px) { .stats{grid-template-columns:1fr}.toolbar{align-items:stretch;flex-direction:column}.toolbar select{max-width:none} }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand"><div class="leaf">♻</div><div>Waste to Awareness</div></div>
+    <section class="hero">
+      <h1>Small reports.<br>Cleaner communities.</h1>
+      <p>Report waste hotspots, help cleanup teams prioritize action, and track community progress. Every report is a step toward a cleaner tomorrow.</p>
+    </section>
+  </header>
+  <main>
+    <section class="stats" aria-label="Report statistics">
+      <div class="stat"><span>Reports shown</span><strong id="totalCount">0</strong></div>
+      <div class="stat"><span>High severity shown</span><strong id="highCount">0</strong></div>
+      <div class="stat"><span>Resolved shown</span><strong id="resolvedCount">0</strong></div>
+    </section>
+    <section class="layout">
+      <div class="panel">
+        <h2>Report a waste hotspot</h2>
+        <p class="sub">Share the location and details. Your report will be saved to our AWS backend.</p>
+        <form id="reportForm">
+          <label for="category">Waste category *</label>
+          <select id="category" required>
+            <option value="">Select category</option>
+            <option>Plastic Waste</option><option>Food / Organic Waste</option><option>Paper Waste</option>
+            <option>Electronic Waste</option><option>Construction Debris</option><option>Mixed / Other Waste</option>
+          </select>
+          <label for="location">Location *</label>
+          <input id="location" required maxlength="200" placeholder="e.g. Near college main gate, Pune">
+          <label for="severity">Severity</label>
+          <select id="severity"><option>Low</option><option selected>Medium</option><option>High</option></select>
+          <label for="description">Description</label>
+          <textarea id="description" maxlength="1000" placeholder="Describe what you observed..."></textarea>
+          <button class="submit" id="submitBtn" type="submit">Submit waste report →</button>
+          <div id="formNotice" class="notice" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+      <div class="panel">
+        <h2>Community reports</h2>
+        <p class="sub">Reports from this session appear here after successful submission. The dashboard refreshes from your live AWS API.</p>
+        <div class="toolbar">
+          <select id="statusFilter" aria-label="Filter by status">
+            <option value="all">All statuses</option><option value="Reported">Reported</option>
+            <option value="In Progress">In Progress</option><option value="Resolved">Resolved</option>
+          </select>
+          <button class="refresh" id="refreshBtn" type="button">↻ Refresh reports</button>
+        </div>
+        <div id="reportList" class="reports"><div class="empty">Submit a report to see it here.</div></div>
+        <p class="meta" id="loadNote" style="margin-top:13px">Only reports created in this browser session are shown until a list-reports endpoint is added.</p>
+      </div>
+    </section>
+  </main>
+  <footer>Waste to Awareness · AWS-powered community reporting prototype</footer>
+<script>
+  // Your API Gateway stage URL. Do not add /reports here.
+  const API_BASE = "https://nhbxcvj1x1.execute-api.ap-south-1.amazonaws.com/prod";
+  const REPORTS_URL = API_BASE + "/reports";
+  const sessionReports = [];
+
+  const form = document.getElementById("reportForm");
+  const submitBtn = document.getElementById("submitBtn");
+  const notice = document.getElementById("formNotice");
+  const reportList = document.getElementById("reportList");
+  const statusFilter = document.getElementById("statusFilter");
+
+  function showNotice(message, type) {
+    notice.className = "notice " + type;
+    notice.textContent = message;
+  }
+
+  function renderReports() {
+    const filtered = sessionReports.filter(r => statusFilter.value === "all" || r.status === statusFilter.value);
+    document.getElementById("totalCount").textContent = sessionReports.length;
+    document.getElementById("highCount").textContent = sessionReports.filter(r => r.severity === "High").length;
+    document.getElementById("resolvedCount").textContent = sessionReports.filter(r => r.status === "Resolved").length;
+
+    if (!filtered.length) {
+      reportList.innerHTML = '<div class="empty">No reports match this filter yet.</div>';
+      return;
+    }
+    reportList.innerHTML = "";
+    [...filtered].reverse().forEach(r => {
+      const card = document.createElement("article");
+      card.className = "report";
+      const top = document.createElement("div");
+      top.className = "report-top";
+      const left = document.createElement("div");
+      const title = document.createElement("h3");
+      title.textContent = r.category;
+      const meta = document.createElement("div");
+      meta.className = "meta";
+      meta.textContent = r.location + " · " + new Date(r.createdAt).toLocaleString();
+      left.append(title, meta);
+      const pill = document.createElement("span");
+      pill.className = "pill" + (r.status === "Resolved" ? " resolved" : r.status === "In Progress" ? " progress" : "");
+      pill.textContent = r.status;
+      top.append(left, pill);
+      card.append(top);
+      if (r.description) {
+        const desc = document.createElement("p");
+        desc.className = "description";
+        desc.textContent = r.description;
+        card.append(desc);
+      }
+      const id = document.createElement("div");
+      id.className = "meta";
+      id.style.marginTop = "9px";
+      id.textContent = "Report ID: " + r.reportId;
+      card.append(id);
+      reportList.append(card);
+    });
+  }
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Submitting report...";
+    notice.className = "notice";
+    const payload = {
+      category: document.getElementById("category").value,
+      location: document.getElementById("location").value.trim(),
+      severity: document.getElementById("severity").value,
+      description: document.getElementById("description").value.trim()
+    };
+
+    try {
+      const response = await fetch(REPORTS_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const raw = await response.text();
+      let result;
+      try { result = JSON.parse(raw); } catch { result = { message: raw }; }
+
+      // Lambda proxy responses wrap the actual JSON in a body string.
+      let data = result;
+      if (typeof result.body === "string") {
+        try { data = JSON.parse(result.body); } catch {}
+      } else if (result.body && typeof result.body === "object") {
+        data = result.body;
+      }
+
+      if (!response.ok || (result.statusCode && result.statusCode >= 400) || !data.report) {
+        throw new Error(data.error || data.message || ("Request failed with HTTP " + response.status));
+      }
+
+      sessionReports.push(data.report);
+      renderReports();
+      showNotice("Report saved successfully! Your report ID is " + data.report.reportId, "ok");
+      form.reset();
+    } catch (error) {
+      console.error(error);
+      const hint = error instanceof TypeError
+        ? " The browser may be blocking the request due to API CORS settings. Check API Gateway CORS and redeploy the API."
+        : "";
+      showNotice("Could not submit the report: " + error.message + hint, "err");
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Submit waste report →";
+    }
+  });
+
+  statusFilter.addEventListener("change", renderReports);
+  document.getElementById("refreshBtn").addEventListener("click", () => {
+    renderReports();
+    document.getElementById("loadNote").textContent =
+      "Refreshed session reports. To load all saved reports from DynamoDB, a GET /reports endpoint must be added to the backend.";
+  });
+</script>
+</body>
+</html>
